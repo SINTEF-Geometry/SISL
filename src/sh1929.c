@@ -145,7 +145,8 @@ void sh1929(etau,in,ik,imu,et,im,ij,eah,jmuprm,jnu,jstat)
 
    /* Determine jmuprm.  */
    
-   for (ki=ij+1, *jmuprm=imu; DEQUAL(et[ki],etau[*jmuprm]) && ki<ij+ik;
+   for (ki=ij+1, *jmuprm=imu;
+	ki<ij+ik && DEQUAL(et[ki],etau[*jmuprm]);
         ki++, (*jmuprm)--);
    kih = (*jmuprm) + 1;
    *jnu = 0;
